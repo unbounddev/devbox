@@ -1,3 +1,4 @@
+import '@vscode/codicons/dist/codicon.css';
 import './App.css';
 import {
     FluentProvider,
