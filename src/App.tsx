@@ -15,6 +15,7 @@ import {
     ISplitviewPanelProps,
     IWatermarkPanelProps
 } from 'dockview-react';
+import { useEffect } from 'react';
 
 const Default = (props: ISplitviewPanelProps) => {
     return <div style={{ height: '100%', background: 'var(--dv-group-view-background-color)' }}></div>
@@ -30,62 +31,115 @@ const WatermarkPanel = (props: IWatermarkPanelProps) => {
     </div>
 }
 
-const TabbedPanel = (props: ISplitviewPanelProps) => {
+const MainPanel = (props: ISplitviewPanelProps) => {
     return <DockviewReact
         className="dockview-theme-abyss"
-        // onReady={onReady}
-        components={components}
+        components={{ default: MyPanel }}
         watermarkComponent={WatermarkPanel}
     />
 }
 
-const components = { default: MyPanel };
+function Panel() {
+    return <DockviewReact
+        className="dockview-theme-abyss"
+        components={{ default: MyPanel }}
+    />
+}
+
+function Menubar(props: ISplitviewPanelProps) {
+    useEffect(() => {
+        props.api.setSize({ size: 30 });
+        props.api.setConstraints({ minimumSize: 30, maximumSize: 30 });
+    }, [])
+    return <div style={{ height: '100%', background: 'var(--dv-group-view-background-color)' }}></div>
+}
+
+function Statusbar(props: ISplitviewPanelProps) {
+    useEffect(() => {
+        props.api.setSize({ size: 20 });
+        props.api.setConstraints({ minimumSize: 20, maximumSize: 20 });
+    }, [])
+    return <div style={{ height: '100%', background: 'var(--dv-group-view-background-color)' }}></div>
+}
+
+
+function MainContent() {
+    return <SplitviewReact 
+        className="dockview-theme-abyss"
+        orientation="VERTICAL"
+        components={{ main: MainPanel, panel: Panel}}
+        onReady={(e: SplitviewReadyEvent) => {
+            e.api.addPanel({
+                component: 'main',
+                id: 'main_panel'
+            });
+
+            e.api.addPanel({
+                component: 'panel',
+                id: 'panel',
+                size: 0
+            });
+        }}
+    />
+}
+
+function MainVerticalSplit() {
+    return <SplitviewReact 
+        className="dockview-theme-abyss"
+        orientation="VERTICAL"
+        components={{ menubar: Menubar, main: MainHorizontalSplit, statusbar: Statusbar }}
+        onReady={(e: SplitviewReadyEvent) => {
+            e.api.addPanel({
+                component: 'menubar',
+                id: 'menubar'
+            });
+            e.api.addPanel({
+                component: 'main',
+                id: 'main'
+            });
+            e.api.addPanel({
+                component: 'statusbar',
+                id: 'statusbar'
+            });
+        }}
+    />
+}
+
+function MainHorizontalSplit() {
+    return <SplitviewReact 
+        className="dockview-theme-abyss"
+        components={{default: Default, main: MainContent}}
+        orientation="HORIZONTAL"
+        onReady={(e: SplitviewReadyEvent) => {
+            e.api.addPanel({
+                component: 'default',
+                id: 'activity_bar',
+                size: 50,
+                minimumSize: 50,
+                maximumSize: 50
+            })
+            e.api.addPanel({
+                component: 'default',
+                id: 'primary_sidebar',
+                size: 300
+            })
+            e.api.addPanel({
+                component: 'main',
+                id: 'main_content'
+            })
+
+            const panel1 = e.api.getPanel('primary_sidebar');
+            panel1.api.setSize({ size: 300 })
+        }}
+    />
+}
 
 export default function App() {
-    const onReady = (event: DockviewReadyEvent) => {
-        event.api.addPanel({
-            id: 'panel_1',
-            component: 'default',
-            title: 'Panel 1',
-        });
-        event.api.addPanel({
-            id: 'panel_2',
-            component: 'default',
-            title: 'Panel 2',
-            position: { referencePanel: 'panel_1', direction: 'right' },
-        });
-    };
     return (
         <FluentProvider theme={webDarkTheme}>
             <div style={{ height: '100dvh' }}>
-                <SplitviewReact 
-                    className="dockview-theme-abyss"
-                    components={{default: Default, tabbed: TabbedPanel}}
-                    orientation="HORIZONTAL"
-                    onReady={(e: SplitviewReadyEvent) => {
-                        e.api.addPanel({
-                            component: 'default',
-                            id: 'panel_1',
-                            size: 300
-                        })
-                        e.api.addPanel({
-                            component: 'tabbed',
-                            id: 'panel_2'
-                        })
-
-                        const panel1 = e.api.getPanel('panel_1');
-                        panel1.api.setSize({ size: 300 })
-                    }}
-                />
+                <MainVerticalSplit />
             </div>
-            {/* <div style={{ height: '100dvh' }}>
-                <DockviewReact
-                    className="dockview-theme-abyss"
-                    onReady={onReady}
-                    components={components}
-                />
-            </div> */}
-        
         </FluentProvider>
     );
 }
