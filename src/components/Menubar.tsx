@@ -6,5 +6,5 @@ export default function Menubar(props: ISplitviewPanelProps) {
         props.api.setSize({ size: 30 });
         props.api.setConstraints({ minimumSize: 30, maximumSize: 30 });
     }, [])
-    return <div style={{ height: '100%', background: 'var(--dv-group-view-background-color)' }}></div>
+    return <div style={{ height: '100%' }}></div>
 }

@@ -1,10 +1,13 @@
 import { SplitviewReact, SplitviewReadyEvent } from 'dockview-react';
 import Default from './Default';
 import MainContent from './MainContent';
+import { ThemeContext } from '../App';
+import { useContext } from 'react';
 
 export default function MainHorizontalSplit() {
+    const { theme } = useContext(ThemeContext);
     return <SplitviewReact 
-        className="dockview-theme-abyss"
+        className={theme.className}
         components={{default: Default, main: MainContent}}
         orientation="HORIZONTAL"
         onReady={(e: SplitviewReadyEvent) => {

@@ -2,3 +2,11 @@
     margin: 0;
     padding: 0;
 }
+
+/* .dv-split-view-container {
+    background: var(--dv-group-view-background-color);
+} */
+
+.dv-view {
+    background: var(--dv-group-view-background-color);
+}

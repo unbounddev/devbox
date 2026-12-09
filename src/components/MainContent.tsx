@@ -4,10 +4,13 @@ import {
 } from 'dockview-react';
 import MainPanel from './MainPanel';
 import Panel from './Panel';
+import { ThemeContext } from '../App';
+import { useContext } from 'react';
 
 export default function MainContent() {
+    const { theme } = useContext(ThemeContext);
     return <SplitviewReact 
-        className="dockview-theme-abyss"
+        className={theme.className}
         orientation="VERTICAL"
         components={{ main: MainPanel, panel: Panel}}
         onReady={(e: SplitviewReadyEvent) => {

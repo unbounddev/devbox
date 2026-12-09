@@ -5,10 +5,14 @@ import {
 import Menubar from './Menubar';
 import MainHorizontalSplit from './MainHorizontalSplit';
 import Statusbar from './Statusbar';
+import { ThemeContext } from '../App';
+import { useContext } from 'react';
 
 export default function MainVerticalSplit() {
+    const { theme } = useContext(ThemeContext);
+
     return <SplitviewReact 
-        className="dockview-theme-abyss"
+        className={theme.className}
         orientation="VERTICAL"
         components={{ menubar: Menubar, main: MainHorizontalSplit, statusbar: Statusbar }}
         onReady={(e: SplitviewReadyEvent) => {

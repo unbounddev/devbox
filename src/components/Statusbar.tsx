@@ -8,5 +8,5 @@ export default function Statusbar(props: ISplitviewPanelProps) {
         props.api.setSize({ size: 20 });
         props.api.setConstraints({ minimumSize: 20, maximumSize: 20 });
     }, [])
-    return <div style={{ height: '100%', background: 'var(--dv-group-view-background-color)' }}></div>
+    return <div style={{ height: '100%' }}></div>
 }
