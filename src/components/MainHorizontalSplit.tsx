@@ -1,0 +1,32 @@
+import { SplitviewReact, SplitviewReadyEvent } from 'dockview-react';
+import Default from './Default';
+import MainContent from './MainContent';
+
+export default function MainHorizontalSplit() {
+    return <SplitviewReact 
+        className="dockview-theme-abyss"
+        components={{default: Default, main: MainContent}}
+        orientation="HORIZONTAL"
+        onReady={(e: SplitviewReadyEvent) => {
+            e.api.addPanel({
+                component: 'default',
+                id: 'activity_bar',
+                size: 50,
+                minimumSize: 50,
+                maximumSize: 50
+            })
+            e.api.addPanel({
+                component: 'default',
+                id: 'primary_sidebar',
+                size: 300
+            })
+            e.api.addPanel({
+                component: 'main',
+                id: 'main_content'
+            })
+
+            const panel1 = e.api.getPanel('primary_sidebar');
+            panel1.api.setSize({ size: 300 })
+        }}
+    />
+}
