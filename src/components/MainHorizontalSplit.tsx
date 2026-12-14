@@ -14,10 +14,7 @@ export default function MainHorizontalSplit() {
         onReady={(e: SplitviewReadyEvent) => {
             e.api.addPanel({
                 component: 'activity_bar',
-                id: 'activity_bar',
-                size: 50,
-                minimumSize: 50,
-                maximumSize: 50
+                id: 'activity_bar'
             })
             e.api.addPanel({
                 component: 'default',
