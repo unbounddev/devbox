@@ -1,6 +1,10 @@
-import { PaneviewReact } from 'dockview-react';
+import { PaneviewReact, IPaneviewPanelProps } from 'dockview-react';
 import { ThemeContext } from '../App';
 import { useContext } from 'react';
+
+function Folders(props: IPaneviewPanelProps){
+    return <div></div>
+}
 
 export default function Explorer(){
     const { theme } = useContext(ThemeContext);
@@ -17,7 +21,7 @@ export default function Explorer(){
         </div>
         <div className="flex-1 min-h-[0px]">
             <PaneviewReact
-                components={{default: () => <div></div>, folders: () => <div></div>, outline: () => <div></div>, timeline: () => <div></div>}}
+                components={{default: () => <div></div>, folders: Folders, outline: () => <div></div>, timeline: () => <div></div>}}
                 onReady={(e) => {
                     e.api.addPanel({
                         id: 'folders',
