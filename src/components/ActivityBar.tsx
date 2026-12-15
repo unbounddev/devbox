@@ -1,12 +1,13 @@
 import { ISplitviewPanelProps } from 'dockview-react';
 import { useEffect, createContext } from 'react';
+import Explorer from './Explorer'
 
 export const ACTIVITIES = [
     {
         name: "explorer",
         label: "Explorer",
         icon: "codicon-files",
-        component: () => <div>Explorer</div> 
+        component: Explorer
     }
 ]
 
