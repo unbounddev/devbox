@@ -6,12 +6,13 @@ import {
 } from "@fluentui/react-components";
 import 'dockview-react/dist/styles/dockview.css';
 import { useState, createContext, useEffect } from 'react';
-import { themeDark, themeVisualStudio } from 'dockview-react';
+import { themeDark, themeVisualStudio, type DockviewTheme } from 'dockview-react';
 import MainVerticalSplit from './components/MainVerticalSplit';
 import { ActivityContext, ACTIVITIES } from './components/ActivityBar';
 import { createKernel, openDataDisk } from 'unkernel/web';
 
-export const ThemeContext = createContext(themeVisualStudio);
+// @ts-ignore
+export const ThemeContext = createContext<{theme: DockviewTheme, setTheme: React.Dispatch<React.SetStateAction<DockviewTheme>>}>(null);
 
 const DISTRO_URL = 'distros/alpine.erofs'
 
